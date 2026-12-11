@@ -1,64 +1,128 @@
-# Personal Finance Manager (Java)
+# Personal Finance Manager
 
-A web application to track expenses, budgets and savings goals, built with Java Servlets, JDBC and SQLite.
+## Project Overview
 
-## Run
+Personal Finance Manager is a web application designed to help users manage and monitor their personal finances.
 
-Needs JDK 17 or newer and Maven (NetBeans includes Maven).
-
-```bash
-mvn compile exec:java
-```
-
-Open http://localhost:8080. The database file `finance.db` is created automatically.
-
-To create the first administrator, set two environment variables before starting:
-
-```bash
-export PFM_ADMIN_EMAIL=admin@example.com
-export PFM_ADMIN_PASSWORD='choose-a-strong-password'
-mvn compile exec:java
-```
-
-Run the tests with `mvn test`.
+The application provides tools for tracking expenses, managing budgets, monitoring savings goals and reviewing financial information through dashboards and reports.
 
 ## Features
 
-- Registration and login with salted PBKDF2 password hashing
-- Add, edit, delete, search and filter expenses
-- Category budgets with warning and exceeded alerts
-- Savings goals with contribution history and the amount needed per month
-- Month-end spending forecast
-- Reports by category and month, CSV and text download
-- Admin panel: enable, disable, promote and delete users, close registration, maintenance mode, activity log
+- User authentication
+- Personal finance dashboard
+- Income and expense management
+- Budget management
+- Savings goals
+- Financial reports
+- User profile management
+- Admin dashboard
+- Notifications
 
-## Architecture
+## Technology Stack
 
-```
-Browser -> SecurityFilter -> Servlets (web) -> Services (service) -> DAOs (dao) -> SQLite
-                                  |
-                              Views (view)
-```
-
-## Where each concept is used
-
-| Concept | Where |
+| Technology | Purpose |
 |---|---|
-| Inheritance | `User` -> `AdminUser`, `RegularUser`; `BaseDao` -> `ExpenseDao`, `BudgetDao`, `GoalDao`; `BaseServlet` |
-| Polymorphism | `User.canAccessAdmin()`, `ReportExporter` implementations |
-| Interfaces | `GenericDao<T>`, `ReportExporter`, `RowMapper<T>`, `Owned` |
-| Exception handling | `AppException` hierarchy, handled in `BaseServlet` |
-| Collections and generics | `GenericDao<T>`, `EnumMap`, `TreeMap`, `Deque`, `BlockingQueue` |
-| Multithreading | `ReportService` (thread pool, `CompletableFuture`), `AuditLogger` (producer-consumer) |
-| Synchronization | `LoginLimiter`, `UserService.create` |
-| JDBC | `Database` (prepared statements, transactions) and the DAO classes |
-| Servlets | `com.pfm.web` |
+| React | Frontend |
+| TypeScript | Application logic |
+| Vite | Development and build tooling |
+| Tailwind CSS | Styling |
+| Firebase Authentication | User authentication |
+| Cloud Firestore | Database |
+
+## Database
+
+The application uses Firebase services.
+
+- Firebase Authentication handles user authentication.
+- Cloud Firestore provides database storage.
+- Firestore security rules define access permissions.
+
+Actual database collections and document structures should be verified against the deployed Firebase project.
+
+## Installation and Setup
+
+### Prerequisites
+
+- Node.js
+- npm
+- Firebase project credentials
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/AyanKhan9112/Personal-finance-manager.git
+cd Personal-finance-manager
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure environment variables
+
+Create a `.env.local` file using the environment variables required by the application.
+
+Never commit API keys, passwords or private credentials.
+
+### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+### 5. Build the application
+
+```bash
+npm run build
+```
+
+## Project Structure
+
+```text
+Personal-finance-manager/
+├── src/
+│   ├── components/
+│   ├── services/
+│   ├── pages/
+│   └── ...
+├── public/
+├── package.json
+├── firestore.rules
+├── firebase-applet-config.json
+└── README.md
+```
+
+Note: The exact project structure may vary according to the implementation.
+
+## Testing
+
+Run the following commands:
+
+```bash
+npm run lint
+npm run build
+```
 
 ## Security
 
-Prepared statements, HTML escaping, CSRF tokens, session id change on login, login rate limit,
-per-user data checks, and CSV formula protection. No password or admin email is stored in the code.
+- Keep API keys and credentials private.
+- Use appropriate Firestore security rules.
+- Restrict access to user-specific financial information.
+- Never expose private credentials in public repositories.
 
-## Limits
+## Repository
 
-Built for local use and demonstration: it listens on `127.0.0.1` over plain HTTP.
+GitHub: https://github.com/AyanKhan9112/Personal-finance-manager
+
+## Project Information
+
+Project Name: Personal Finance Manager
+
+Category: Personal Finance Management
+
+Purpose: To help users organize and monitor their personal financial activities.
+
+ 
+ 
